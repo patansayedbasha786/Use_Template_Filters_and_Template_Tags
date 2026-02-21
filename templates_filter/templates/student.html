@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+    {% block content %}
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body style="background-color: rgb(84, 145, 125);">
+    <nav>
+        <a href="{% url 'home' %}">Home</a>
+        <a href="{% url 'student' %}">student</a>
+    </nav>
+    <h2 style="text-align: center;">Student Information</h2>
+`   <table style="text-align: center; color: rgb(202, 202, 208);"border="2px">
+    <thead style="color: rgb(70, 98, 122);">
+        <th>Name</th>
+        <th>Roll no</th>
+        <th>Department</th>
+        <th>Date of Birth</th>
+        <th>Marks</th>
+        <th>No.subjects</th>
+        <th>Total</th>
+        <th>Grade</th>
+
+    </thead>
+        {% for x in students %}
+        
+    
+        <tr>
+            <td>{{ x.name |upper}}</td>
+            <td>{{ x.roll }}</td> 
+            <td>{{ x.department |upper }}</td>
+            <td>{{ x.dob |date:"d-m-Y"}}</td>
+            <td>{{ x.marks  }}</td>
+            <td>{{ x.marks | length}}</td>
+            <td>{{ x.total  }}</td>
+            <td>{{ x.grade |upper }}</td>
+        </tr>
+
+
+
+        {% endfor %}
+    
+</table>
+</body>
+{% endblock %}
+</html>
